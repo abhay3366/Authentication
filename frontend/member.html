@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Team Dashboard</h2>
+<div id="box"></div>
+
+<script>
+const box = document.getElementById("box");
+
+const es = new EventSource("http://localhost:3000/api/notifications");
+
+es.onmessage = e => {
+    const data = JSON.parse(e.data);
+    box.innerHTML =
+        `<p><b>${data.title}</b> : ${data.body} (${data.time})</p>` + box.innerHTML;
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #fff; padding: 30px; width: 320px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        h3 { margin-top: 0; color: #333; text-align: center; }
+        input { width: 100%; margin-top: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; margin-top: 20px; padding: 12px; background: #007bff; border: none; color: #fff; border-radius: 5px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; }
+        .error { color: #d9534f; margin-top: 15px; font-size: 14px; text-align: center; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Login</h3>
+    <form id="loginForm">
+        <input type="text" name="username" placeholder="Username (admin)" required />
+        <input type="password" name="password" placeholder="Password (1234)" required />
+        <button type="submit" id="loginBtn">Login</button>
+        <div class="error" id="error"></div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('loginForm');
+    const errorDiv = document.getElementById('error');
+    const btn = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Reset UI
+        errorDiv.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Wait...';
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            alert('🚀 ~ result:', result)
+            console.log("🚀 ~ result:", result)
+
+            if (!response.ok) {
+                throw new Error(result.message || 'Login failed');
+            }
+
+            alert('Success! Welcome ' + result.user.username);
+            // window.location.href = '/dashboard.html';
+
+        } catch (err) {
+            errorDiv.textContent = err.message;
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Login';
+        }
+    });
+</script>
+</body>
+</html>

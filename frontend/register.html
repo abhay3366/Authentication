@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="http://localhost:3000/api/auth/register" method="POST">
+  <input name="username" placeholder="Username" required />
+  <input name="password" placeholder="Password" required />
+  <select name="department">
+    <option>IT</option>
+    <option>SALES</option>
+    <option>HR</option>
+  </select>
+  <select name="role">
+    <option value="MEMBER">Member</option>
+    <option value="ADMIN">Admin</option>
+  </select>
+  <button>Register</button>
+</form>
+
+</body>
+</html>

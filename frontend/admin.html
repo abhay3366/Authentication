@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Admin Dashboard</h2>
+
+<input id="msg" placeholder="Message to team" />
+<button onclick="send()">Send</button>
+
+<script>
+function send() {
+    const msg = document.getElementById("msg");
+
+    fetch("http://localhost:3000/api/trigger", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg.value })
+    })
+    .then(res => res.json())
+    .then(data => console.log(data))
+    .catch(err => console.error("Fetch error:", err));
+}
+</script>
+
+
+</body>
+</html>
