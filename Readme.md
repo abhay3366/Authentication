@@ -30,3 +30,38 @@ text
 ├─────────────────────────────────────────────────────────────┤
 │  Express Server → MongoDB → SSE Engine → API Endpoints      │
 └─────────────────────────────────────────────────────────────┘
+
+
+<!-- flow -->
+
+Application System
+└── Authentication Layer
+    └── Login Page
+        └── User Role Selection
+            ├── Team Member
+            │   └── User Dashboard
+            │       ├── Message Center
+            │       │   ├── View Team Messages
+            │       │   └── Receive Real-time Notifications
+            │       │       └── SSE / WebSocket Listener
+            │       │
+            │       ├── Team Directory
+            │       │   └── See Team Members
+            │       │
+            │       └── Communication Module
+            │           └── Send Message
+            │               └── Real-time Delivery Engine
+            │                   └── All Team Members Notified
+            │
+            └── Admin User
+                ├── Admin Dashboard
+                │   ├── User Management
+                │   │   └── Manage Users
+                │   │
+                │   ├── Message Center
+                │   │   └── Send Broadcast Message
+                │   │       └── Real-time Delivery Engine
+                │   │           └── All Team Members Notified
+                │   │
+                │   └── Team Directory
+                │       └── See Team Members
